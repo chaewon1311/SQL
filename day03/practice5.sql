@@ -51,4 +51,4 @@ FROM customer AS c
     ON c.customer_id = p.customer_id
 GROUP BY c.first_name
 HAVING SUM(p.amount) >= 180
-ORDER BY SUM(p.amount);
+ORDER BY SUM(p.amount) DESC;

@@ -10,7 +10,7 @@ SELECT
     a.address,
     ct.city
 FROM customer AS c
-    INNER JOIN
+    LEFT JOIN
     address AS a
     USING (address_id)
     INNER JOIN
@@ -57,19 +57,14 @@ SELECT
     ct.city,
     co.country
 FROM customer AS c
-    INNER JOIN
-    address AS a
-    USING (address_id)
-    INNER JOIN
-    city AS ct
-    USING (city_id)
-    INNER JOIN
-    country AS co
-    USING (country_id);
+    LEFT JOIN address AS a USING (address_id)
+    LEFT JOIN city AS ct USING (city_id)
+    LEFT JOIN country AS co USING (country_id);
 
 --배우가 출연한 영화 조회
 SELECT
-    a.actor_id,
+    a.first_name,
+    a.last_name,
     f.title
 FROM
     actor AS a
